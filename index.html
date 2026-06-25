@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ebrutech studios — Digital Spreadsheet Templates on Etsy</title>
+<meta name="description" content="Premium pastel spreadsheet templates for Etsy sellers. Budget planners, finance trackers, wedding suites and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ───────────────────────────────────────────── */
+:root{
+  --lav:#E8D5F5; --lav-d:#7B2FBE; --lav-m:#F4EBFC;
+  --mint:#D5F5E8; --mint-d:#0E6655; --mint-m:#EBF9F2;
+  --peach:#FDEBD0; --peach-d:#A04000; --peach-m:#FEF5EA;
+  --blush:#FADADD; --blush-d:#943126; --blush-m:#FDF0F1;
+  --sky:#D6EAF8; --sky-d:#1A5276; --sky-m:#EAF4FC;
+  --lilac:#EDE0FF; --lilac-d:#5B2C8D;
+  --cream:#FFFAF7; --white:#FFF;
+  --dark:#1A1A2E; --text:#444455; --muted:#9090A8;
+  --border:rgba(0,0,0,.06);
+  --sh-sm:0 2px 16px rgba(0,0,0,.06);
+  --sh-md:0 8px 48px rgba(0,0,0,.10);
+  --sh-lg:0 24px 96px rgba(0,0,0,.13);
+  --r:22px; --r-sm:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--lav-d);border-radius:3px}
+
+/* ─── NAV ──────────────────────────────────────────────── */
+nav{
+  position:fixed;inset:0 0 auto;z-index:200;
+  background:rgba(255,250,247,.92);backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  padding:0 6%;height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--dark);letter-spacing:-.02em}
+.logo b{color:var(--lav-d)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--lav-d)}
+.nav-etsy{
+  background:linear-gradient(135deg,#F47843,#E6611A);
+  color:#fff;padding:9px 20px;border-radius:50px;
+  font-size:.85rem;font-weight:600;text-decoration:none;
+  box-shadow:0 4px 18px rgba(244,120,67,.3);
+  transition:all .25s;
+}
+.nav-etsy:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(244,120,67,.4)}
+@media(max-width:750px){.nav-links{display:none}}
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.hero{
+  min-height:100vh;padding:112px 6% 72px;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;
+  position:relative;overflow:hidden;
+}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:100px 6% 60px}}
+.hero-aura{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 5% 15%,rgba(232,213,245,.55) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 50% at 95% 85%,rgba(213,245,232,.45) 0%,transparent 50%),
+    radial-gradient(ellipse 40% 35% at 55% 45%,rgba(253,235,208,.35) 0%,transparent 45%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:drift 10s ease-in-out infinite}
+.orb-1{width:380px;height:380px;background:rgba(232,213,245,.4);top:-60px;right:-40px;animation-delay:0s}
+.orb-2{width:280px;height:280px;background:rgba(213,245,232,.35);bottom:-60px;left:-40px;animation-delay:-5s}
+.orb-3{width:200px;height:200px;background:rgba(253,235,208,.35);top:40%;right:20%;animation-delay:-8s}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-15px)}66%{transform:translate(-10px,20px)}}
+
+.hero-text{position:relative;z-index:1}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--lav);color:var(--lav-d);
+  padding:6px 15px;border-radius:50px;
+  font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:26px;
+}
+.hero-chip::before{content:'✦';font-size:.8rem}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,5.5vw,4.6rem);
+  font-weight:700;line-height:1.08;letter-spacing:-.03em;
+  color:var(--dark);margin-bottom:22px;
+}
+h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--lav-d) 0%,#E74C3C 50%,#F39C12 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-lead{font-size:1.05rem;color:var(--muted);font-weight:300;line-height:1.8;max-width:460px;margin-bottom:40px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:50px;font-size:.95rem;font-weight:600;text-decoration:none;transition:all .3s}
+.btn-fill{background:linear-gradient(135deg,var(--lav-d),#5B0E91);color:#fff;box-shadow:0 8px 28px rgba(123,47,190,.28)}
+.btn-fill:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(123,47,190,.38)}
+.btn-out{background:transparent;color:var(--dark);border:2px solid rgba(0,0,0,.12)}
+.btn-out:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.hero-nums{
+  display:flex;gap:36px;margin-top:52px;
+  padding-top:36px;border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.num-item{display:flex;flex-direction:column;gap:3px}
+.num-val{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--dark)}
+.num-lbl{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+/* HERO — floating spreadsheet */
+.hero-visual{position:relative;z-index:1}
+@media(max-width:900px){.hero-visual{display:none}}
+.ss-card{
+  background:#fff;border-radius:20px;box-shadow:var(--sh-lg);overflow:hidden;
+  transform:perspective(900px) rotateY(-9deg) rotateX(4deg);
+  transition:transform .4s;
+}
+.ss-card:hover{transform:perspective(900px) rotateY(-5deg) rotateX(2deg)}
+.ss-bar{
+  background:linear-gradient(135deg,#1C0F3C,#5B2C8D);
+  padding:14px 18px;display:flex;align-items:center;gap:9px;
+}
+.ss-dots{display:flex;gap:5px}
+.ss-dot{width:11px;height:11px;border-radius:50%}
+.ss-dot:nth-child(1){background:#FF5F57}
+.ss-dot:nth-child(2){background:#FFBD2E}
+.ss-dot:nth-child(3){background:#28C940}
+.ss-title{color:rgba(255,255,255,.7);font-size:.78rem;margin-left:6px}
+.ss-body{padding:16px}
+/* mini table */
+.ss-table{width:100%;border-collapse:collapse;font-size:.72rem}
+.ss-table th{background:#F3EFFE;color:var(--lav-d);padding:6px 10px;text-align:center;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ss-table td{padding:6px 10px;text-align:center;border-bottom:1px solid #F5F0FF}
+.ss-table tr:nth-child(even) td{background:#FAF8FF}
+.ss-table .month{text-align:left;font-weight:600;color:var(--dark)}
+.ss-table .pos{color:var(--mint-d);font-weight:700}
+/* mini chart */
+.ss-chart{margin-top:12px;padding-top:10px;border-top:1px solid #F0F0F8}
+.ss-chart-lbl{font-size:.65rem;color:var(--muted);font-weight:600;margin-bottom:7px;letter-spacing:.05em}
+.ss-bars{display:flex;align-items:flex-end;gap:4px;height:48px}
+.ss-bar-col{flex:1;border-radius:3px 3px 0 0;transition:height 1.2s ease}
+/* badges float around card */
+.float-badge{
+  position:absolute;background:#fff;border-radius:12px;
+  padding:9px 14px;box-shadow:var(--sh-md);
+  font-size:.75rem;font-weight:600;color:var(--dark);
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  animation:bob 4s ease-in-out infinite;
+}
+.fb-1{top:-16px;right:60px;animation-delay:0s}
+.fb-2{bottom:60px;left:-20px;animation-delay:-2s}
+.fb-3{bottom:-14px;right:20px;animation-delay:-1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ─── TRUST STRIP ──────────────────────────────────────── */
+.trust{padding:44px 6%;background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:5px}
+.trust-val{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--lav-d)}
+.trust-lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.trust-sep{width:1px;height:42px;background:var(--border)}
+
+/* ─── SECTIONS ─────────────────────────────────────────── */
+.sec{padding:96px 6%}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700;color:var(--dark);letter-spacing:-.025em;line-height:1.2;margin-bottom:14px}
+.sec-sub{font-size:1rem;color:var(--muted);max-width:520px;line-height:1.8;margin-bottom:56px}
+.center{text-align:center}
+.center .sec-sub{margin-left:auto;margin-right:auto}
+
+/* ─── 6 VISUAL GALLERY ──────────────────────────────────── */
+.gallery-sec{background:var(--white)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:300px 300px;
+  gap:18px;margin-top:52px;
+}
+@media(max-width:900px){
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .v-wide{grid-column:span 1 !important}
+}
+.v-wide{grid-column:span 2}
+.vcard{
+  border-radius:var(--r);overflow:hidden;
+  position:relative;cursor:pointer;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+}
+.vcard:hover{transform:translateY(-7px) scale(1.015);box-shadow:var(--sh-lg)}
+.vinner{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px;position:relative;overflow:hidden;
+}
+/* six gradient backgrounds */
+.g1{background:linear-gradient(145deg,#F4EBFC,#DDB8F5,#AC6EE0)}
+.g2{background:linear-gradient(145deg,#EBF9F2,#B8F0D5,#6EE0A4)}
+.g3{background:linear-gradient(145deg,#FEF5EA,#F5D9B8,#E0A46E)}
+.g4{background:linear-gradient(145deg,#FDF0F1,#F5B8C2,#E06E82)}
+.g5{background:linear-gradient(145deg,#EAF4FC,#B8D5F0,#6E9EE0)}
+.g6{background:linear-gradient(145deg,#F5EEFF,#D8B8F5,#B06EE0)}
+
+.vtag{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.35);backdrop-filter:blur(12px);padding:5px 13px;border-radius:50px;font-size:.7rem;font-weight:700;color:rgba(0,0,0,.6);letter-spacing:.04em}
+.vemoji{font-size:3.6rem;margin-bottom:13px;filter:drop-shadow(0 5px 18px rgba(0,0,0,.18));animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.vtitle{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:rgba(0,0,0,.72);text-align:center;line-height:1.3;margin-bottom:5px}
+.vsub{font-size:.78rem;color:rgba(0,0,0,.46);text-align:center}
+.vprice{position:absolute;bottom:16px;right:16px;background:rgba(255,255,255,.9);padding:6px 14px;border-radius:50px;font-size:.85rem;font-weight:700;color:var(--dark);box-shadow:0 2px 10px rgba(0,0,0,.1)}
+/* spreadsheet cell decoration */
+.v-cells{position:absolute;bottom:0;left:0;right:0;padding:12px;display:flex;flex-wrap:wrap;gap:3px;opacity:.18;pointer-events:none}
+.vc{background:rgba(255,255,255,.75);border-radius:3px;height:16px;font-size:.5rem;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.5);font-weight:700}
+
+/* ─── 5 PRODUCTS ────────────────────────────────────────── */
+.products-sec{background:linear-gradient(180deg,var(--cream) 0%,#F0E4FA 100%)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:52px}
+.pcard{
+  background:var(--white);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--sh-sm);
+  border:1px solid var(--border);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+.pcard:hover{transform:translateY(-9px) scale(1.01);box-shadow:var(--sh-lg)}
+.pcard-vis{height:188px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pcard-emoji{font-size:3.3rem;filter:drop-shadow(0 4px 14px rgba(0,0,0,.15));animation:float 5s ease-in-out infinite}
+.pcard-badge{position:absolute;top:13px;right:13px;background:rgba(255,255,255,.92);padding:4px 11px;border-radius:50px;font-size:.7rem;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.pcard-body{padding:24px}
+.pcard-num{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.pcard-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.3}
+.pcard-desc{font-size:.86rem;color:var(--muted);line-height:1.75;margin-bottom:17px}
+.pcard-feats{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.pcard-feats li{display:flex;align-items:center;gap:9px;font-size:.84rem;color:var(--text)}
+.pcard-feats li::before{content:'✓';width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;flex-shrink:0;color:#fff}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border)}
+.pcard-price{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--dark)}
+.pcard-price span{font-size:.85rem;font-weight:400;color:var(--muted)}
+.pcard-btn{padding:9px 20px;border-radius:50px;font-size:.84rem;font-weight:700;text-decoration:none;transition:all .2s;color:#fff;display:inline-flex;align-items:center;gap:5px}
+.pcard-btn:hover{filter:brightness(1.12);transform:scale(1.05)}
+
+/* product themes */
+.p1 .pcard-vis{background:linear-gradient(135deg,var(--lav),#D4B2F0)}
+.p1 .pcard-num{color:var(--lav-d)} .p1 .pcard-feats li::before{background:var(--lav-d)}
+.p1 .pcard-btn{background:linear-gradient(135deg,var(--lav-d),#4A0E7E)}
+.p2 .pcard-vis{background:linear-gradient(135deg,var(--mint),#A8EBC8)}
+.p2 .pcard-num{color:var(--mint-d)} .p2 .pcard-feats li::before{background:var(--mint-d)}
+.p2 .pcard-btn{background:linear-gradient(135deg,var(--mint-d),#094E40)}
+.p3 .pcard-vis{background:linear-gradient(135deg,var(--peach),#F0C9A0)}
+.p3 .pcard-num{color:var(--peach-d)} .p3 .pcard-feats li::before{background:var(--peach-d)}
+.p3 .pcard-btn{background:linear-gradient(135deg,var(--peach-d),#6E3600)}
+.p4 .pcard-vis{background:linear-gradient(135deg,var(--blush),#F0AABA)}
+.p4 .pcard-num{color:var(--blush-d)} .p4 .pcard-feats li::before{background:var(--blush-d)}
+.p4 .pcard-btn{background:linear-gradient(135deg,var(--blush-d),#581E1E)}
+.p5 .pcard-vis{background:linear-gradient(135deg,var(--sky),#A8C8F0)}
+.p5 .pcard-num{color:var(--sky-d)} .p5 .pcard-feats li::before{background:var(--sky-d)}
+.p5 .pcard-btn{background:linear-gradient(135deg,var(--sky-d),#0E3452)}
+
+/* ─── BUDGET TABLE ──────────────────────────────────────── */
+.budget-sec{background:var(--white)}
+.budget-card{
+  background:var(--white);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--sh-md);
+  border:1px solid var(--border);margin-top:52px;
+}
+.budget-hd{
+  background:linear-gradient(135deg,#1C0F3C,#6B2FBE);
+  padding:20px 28px;display:flex;align-items:center;justify-content:space-between;
+}
+.budget-hd h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;font-weight:700}
+.dl-btn{background:rgba(255,255,255,.15);color:#fff;padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.3);transition:.2s}
+.dl-btn:hover{background:rgba(255,255,255,.28)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{background:#F8F3FF}
+th{padding:12px 14px;font-size:.73rem;font-weight:700;color:var(--lav-d);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid #EAD8FF;white-space:nowrap;text-align:right}
+th:first-child{text-align:left}
+td{padding:11px 14px;font-size:.84rem;color:var(--text);border-bottom:1px solid #F5F0FF;text-align:right}
+td:first-child{text-align:left;font-weight:600;color:var(--dark)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#FAF7FF}
+tfoot tr{background:linear-gradient(135deg,#1C0F3C,#3D1A78)}
+tfoot td{color:#fff;font-weight:700;font-size:.88rem;border:none}
+tfoot td:first-child{color:rgba(255,255,255,.85)}
+.profit{color:var(--mint-d);font-weight:700}
+.loss{color:var(--blush-d);font-weight:700}
+
+/* summary tiles below table */
+.budget-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+@media(max-width:700px){.budget-tiles{grid-template-columns:repeat(2,1fr)}}
+.btile{padding:20px 22px;background:var(--white);display:flex;flex-direction:column;gap:4px}
+.btile-val{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700}
+.btile-lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* ─── VIDEO ─────────────────────────────────────────────── */
+.video-sec{
+  background:linear-gradient(145deg,#110A22,#1E0E3C,#0E1A22);
+  padding:96px 6%;position:relative;overflow:hidden;
+}
+.video-sec::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 50% at 15% 30%,rgba(123,47,190,.18) 0%,transparent 55%),
+    radial-gradient(ellipse 45% 55% at 85% 70%,rgba(14,102,85,.13) 0%,transparent 55%);
+}
+.video-layout{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px}
+@media(max-width:850px){.video-layout{grid-template-columns:1fr;gap:40px}}
+.vtxt .sec-label{color:rgba(255,255,255,.45)}
+.vtxt h2{color:#fff}
+.vtxt .sec-sub{color:rgba(255,255,255,.55);margin-bottom:28px}
+.vfeats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.vfeats li{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.75);font-size:.92rem}
+.vfeats li .step{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800;flex-shrink:0}
+/* video player frame */
+.vframe-wrap{position:relative}
+.vframe{
+  aspect-ratio:16/9;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);
+  position:relative;
+}
+.vframe-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,213,245,.12),rgba(213,245,232,.08));opacity:.6}
+.vplay-btn{
+  width:78px;height:78px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .3s;position:relative;z-index:2;
+}
+.vplay-btn:hover{background:rgba(255,255,255,.24);transform:scale(1.1);box-shadow:0 0 0 18px rgba(255,255,255,.06)}
+.play-tri{width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:25px solid #fff;margin-left:5px}
+.vframe-label{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:.05em;z-index:2}
+/* pulse rings */
+.ring{position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(255,255,255,.18);animation:ring 2.2s ease-out infinite}
+.ring:nth-child(2){animation-delay:.5s}
+.ring:nth-child(3){animation-delay:1s}
+@keyframes ring{0%{transform:scale(.75);opacity:1}100%{transform:scale(1.6);opacity:0}}
+/* bottom product thumbnails */
+.vthumb-strip{
+  position:absolute;bottom:-20px;left:16px;right:16px;
+  display:flex;gap:8px;z-index:3;
+}
+.vthumb{
+  flex:1;height:52px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;box-shadow:var(--sh-md);border:2px solid rgba(255,255,255,.2);
+}
+
+/* ─── TESTIMONIAL STRIP ─────────────────────────────────── */
+.testi-sec{padding:64px 6%;background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+@media(max-width:760px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{background:var(--white);border-radius:var(--r-sm);padding:24px;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.stars{color:#F59E0B;font-size:1rem;margin-bottom:12px;letter-spacing:2px}
+.testi-text{font-size:.88rem;line-height:1.75;color:var(--text);margin-bottom:16px;font-style:italic}
+.testi-author{font-size:.78rem;font-weight:700;color:var(--dark)}
+.testi-handle{font-size:.73rem;color:var(--muted)}
+
+/* ─── FOOTER ────────────────────────────────────────────── */
+footer{background:var(--dark);padding:56px 6% 28px;color:rgba(255,255,255,.5)}
+.foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;margin-bottom:44px;flex-wrap:wrap}
+.foot-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:12px}
+.foot-logo b{color:var(--lav)}
+.foot-p{font-size:.84rem;color:rgba(255,255,255,.38);max-width:260px;line-height:1.7}
+.foot-links{display:flex;gap:44px;flex-wrap:wrap}
+.foot-col h5{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-col a{font-size:.84rem;color:rgba(255,255,255,.42);text-decoration:none;transition:.2s}
+.foot-col a:hover{color:rgba(255,255,255,.85)}
+.foot-bot{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;gap:14px}
+.foot-bot p{font-size:.76rem}
+.etsy-live{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);padding:7px 15px;border-radius:50px;font-size:.76rem;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.1)}
+.etsy-dot{width:7px;height:7px;border-radius:50%;background:#F97316;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+/* note banner */
+.note-bar{background:linear-gradient(135deg,#FFF3CD,#FFF8E1);border:1px solid #FFD84D;border-radius:var(--r-sm);padding:14px 20px;display:flex;align-items:center;gap:12px;margin:20px 6% 0;font-size:.84rem;color:#8B6914}
+.note-bar strong{color:#6B4E0A}
+
+/* ─── REVEAL ────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- TEST NOTE -->
+<div class="note-bar">
+  <span style="font-size:1.1rem">🧪</span>
+  <span><strong>CANLI TEST SAYFASI</strong> — Bu sayfa geliştirme amaçlıdır. Ürünler, fiyatlar ve görseller düzenlenebilir. Etsy'ye taşımadan önce buradan test edin.</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ebrutech<b>studios</b></div>
+  <ul class="nav-links">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#video">Preview</a></li>
+  </ul>
+  <a class="nav-etsy" href="https://www.etsy.com" target="_blank" rel="noopener">🛍 Shop on Etsy</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-aura"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-text">
+    <div class="hero-chip">Digital Templates · Instant Download</div>
+    <h1>Spreadsheets made for <em>creative</em> sellers</h1>
+    <p class="hero-lead">Ultra-premium pastel templates for Etsy sellers, wedding planners and freelancers. Open, fill in, profit.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-fill">✦ Explore Templates</a>
+      <a href="#budget" class="btn btn-out">See Budget Table →</a>
+    </div>
+    <div class="hero-nums">
+      <div class="num-item"><div class="num-val" id="cnt-products">5</div><div class="num-lbl">Products</div></div>
+      <div class="num-item"><div class="num-val">4.9★</div><div class="num-lbl">Etsy Rating</div></div>
+      <div class="num-item"><div class="num-val" id="cnt-downloads">200+</div><div class="num-lbl">Downloads</div></div>
+      <div class="num-item"><div class="num-val">⚡</div><div class="num-lbl">Instant</div></div>
+    </div>
+  </div>
+
+  <!-- Floating spreadsheet mockup -->
+  <div class="hero-visual">
+    <div style="position:relative;padding:20px 20px 40px">
+      <div class="ss-card">
+        <div class="ss-bar">
+          <div class="ss-dots"><div class="ss-dot"></div><div class="ss-dot"></div><div class="ss-dot"></div></div>
+          <div class="ss-title">✦ ebrutech-studios — Etsy Budget Tracker 2025</div>
+        </div>
+        <div class="ss-body">
+          <table class="ss-table">
+            <thead><tr><th>Month</th><th>Revenue</th><th>Costs</th><th>Profit</th><th>Margin</th></tr></thead>
+            <tbody>
+              <tr><td class="month">October</td><td>$2,154</td><td>$598</td><td class="pos">$1,556</td><td>72.2%</td></tr>
+              <tr><td class="month">November</td><td>$2,585</td><td>$718</td><td class="pos">$1,867</td><td>72.2%</td></tr>
+              <tr><td class="month">December</td><td>$3,016</td><td>$838</td><td class="pos">$2,178</td><td>72.2%</td></tr>
+            </tbody>
+          </table>
+          <div class="ss-chart">
+            <div class="ss-chart-lbl">MONTHLY NET PROFIT →</div>
+            <div class="ss-bars">
+              <div class="ss-bar-col" style="height:38%;background:#E8D5F5"></div>
+              <div class="ss-bar-col" style="height:47%;background:#D5F5E8"></div>
+              <div class="ss-bar-col" style="height:58%;background:#FDEBD0"></div>
+              <div class="ss-bar-col" style="height:52%;background:#FADADD"></div>
+              <div class="ss-bar-col" style="height:68%;background:#D6EAF8"></div>
+              <div class="ss-bar-col" style="height:74%;background:#EDE0FF"></div>
+              <div class="ss-bar-col" style="height:65%;background:#E8D5F5"></div>
+              <div class="ss-bar-col" style="height:80%;background:#D5F5E8"></div>
+              <div class="ss-bar-col" style="height:88%;background:#FDEBD0"></div>
+              <div class="ss-bar-col" style="height:92%;background:#FADADD"></div>
+              <div class="ss-bar-col" style="height:100%;background:#D6EAF8"></div>
+              <div class="ss-bar-col" style="height:100%;background:#7B2FBE;outline:2px solid #5B0E91"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- floating badges -->
+      <div class="float-badge fb-1"><span style="font-size:1rem">📊</span> 5 products tracked</div>
+      <div class="float-badge fb-2"><span style="color:var(--mint-d);font-weight:800">+72%</span> avg margin</div>
+      <div class="float-badge fb-3"><span style="font-size:1rem">⬇</span> XLSX ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-val">5★</div><div class="trust-lbl">Etsy Rating</div></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-val">5</div><div class="trust-lbl">Templates</div></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-val">XLSX</div><div class="trust-lbl">Format</div></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-val">⚡</div><div class="trust-lbl">Instant Download</div></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-val">∞</div><div class="trust-lbl">Lifetime Access</div></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-val">🎨</div><div class="trust-lbl">Pastel Design</div></div>
+  </div>
+</div>
+
+<!-- GALLERY — 6 VISUALS -->
+<section class="gallery-sec sec" id="gallery">
+  <div class="center">
+    <div class="sec-label" style="color:var(--lav-d)">✦ Product Gallery</div>
+    <h2>Six pastel masterpieces</h2>
+    <p class="sec-sub">Hand-designed with love — every cell, every formula, every color chosen to make your business feel beautiful.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <!-- Visual 1 — wide -->
+    <div class="vcard v-wide reveal">
+      <div class="vinner g1">
+        <div class="vtag">01 — Budget Planner</div>
+        <div class="vemoji">📊</div>
+        <div class="vtitle">Monthly Budget Planner</div>
+        <div class="vsub">12-month dashboard · Auto profit · Lavender theme</div>
+        <div class="vprice">$9.99</div>
+        <div class="v-cells">
+          <div class="vc" style="width:48px">JAN</div><div class="vc" style="width:62px">$847.50</div>
+          <div class="vc" style="width:48px">FEB</div><div class="vc" style="width:62px">$797.55</div>
+          <div class="vc" style="width:48px">MAR</div><div class="vc" style="width:62px">$898.85</div>
+          <div class="vc" style="width:48px">DEC</div><div class="vc" style="width:62px">$1,398.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual 2 -->
+    <div class="vcard reveal d1">
+      <div class="vinner g2">
+        <div class="vtag">02 — Finance</div>
+        <div class="vemoji" style="animation-delay:-.7s">💰</div>
+        <div class="vtitle">Finance Tracker</div>
+        <div class="vsub">Fees · ROI · Mint theme</div>
+        <div class="vprice">$14.99</div>
+      </div>
+    </div>
+
+    <!-- Visual 3 -->
+    <div class="vcard reveal">
+      <div class="vinner g3">
+        <div class="vtag">03 — Calendar</div>
+        <div class="vemoji" style="animation-delay:-1.2s">📅</div>
+        <div class="vtitle">Social Calendar</div>
+        <div class="vsub">52-week · Peach theme</div>
+        <div class="vprice">$7.99</div>
+      </div>
+    </div>
+
+    <!-- Visual 4 — wide -->
+    <div class="vcard v-wide reveal">
+      <div class="vinner g4">
+        <div class="vtag">04 — Wedding Suite</div>
+        <div class="vemoji" style="animation-delay:-.3s">💍</div>
+        <div class="vtitle">Wedding Planning Suite</div>
+        <div class="vsub">Guest list · Budget · Vendors · Timeline · Blush theme</div>
+        <div class="vprice">$19.99</div>
+        <div class="v-cells">
+          <div class="vc" style="width:68px">Venue</div><div class="vc" style="width:60px">$3,500</div>
+          <div class="vc" style="width:68px">Catering</div><div class="vc" style="width:60px">$4,200</div>
+          <div class="vc" style="width:68px">Photography</div><div class="vc" style="width:60px">$2,500</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual 5 -->
+    <div class="vcard reveal d1">
+      <div class="vinner g5">
+        <div class="vtag">05 — Invoice</div>
+        <div class="vemoji" style="animation-delay:-.5s">🧾</div>
+        <div class="vtitle">Invoice Template</div>
+        <div class="vsub">Auto-totals · Sky blue</div>
+        <div class="vprice">$12.99</div>
+      </div>
+    </div>
+
+    <!-- Visual 6 — Bundle -->
+    <div class="vcard reveal d2">
+      <div class="vinner g6">
+        <div class="vtag">✦ Bundle</div>
+        <div class="vemoji" style="animation-delay:-2s">🎀</div>
+        <div class="vtitle">Complete Bundle</div>
+        <div class="vsub">All 5 · Save 40%</div>
+        <div class="vprice">$39.99</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PRODUCTS -->
+<section class="products-sec sec" id="products">
+  <div class="center">
+    <div class="sec-label" style="color:var(--lav-d)">✦ Our Collection</div>
+    <h2>5 Premium Templates</h2>
+    <p class="sec-sub">Ready-to-use Google Sheets &amp; Excel files. Open, customize, use. No formulas to build, no design skills needed.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="pcard p1 reveal">
+      <div class="pcard-vis"><div class="pcard-emoji">📊</div><div class="pcard-badge" style="color:var(--lav-d)">★ Best Seller</div></div>
+      <div class="pcard-body">
+        <div class="pcard-num" style="color:var(--lav-d)">01 / BUDGET PLANNER</div>
+        <h3 class="pcard-title">Monthly Budget<br>Planner</h3>
+        <p class="pcard-desc">Track Etsy income and expenses across 12 months — all auto-calculated with charts.</p>
+        <ul class="pcard-feats">
+          <li>12-month automated dashboard</li>
+          <li>Income &amp; expense charts</li>
+          <li>Profit margin auto-calc</li>
+          <li>Pastel lavender theme</li>
+          <li>Google Sheets + Excel</li>
+        </ul>
+        <div class="pcard-foot">
+          <div class="pcard-price">$9.99 <span>USD</span></div>
+          <a href="https://www.etsy.com" class="pcard-btn" target="_blank" rel="noopener" style="background:linear-gradient(135deg,var(--lav-d),#4A0E7E)">Buy ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard p2 reveal d1">
+      <div class="pcard-vis"><div class="pcard-emoji" style="animation-delay:-.6s">💰</div><div class="pcard-badge" style="color:var(--mint-d)">✦ Popular</div></div>
+      <div class="pcard-body">
+        <div class="pcard-num" style="color:var(--mint-d)">02 / FINANCE TRACKER</div>
+        <h3 class="pcard-title">Etsy Seller<br>Finance Tracker</h3>
+        <p class="pcard-desc">Every fee, every sale, every ad dollar — tracked and visualized in mint green.</p>
+        <ul class="pcard-feats">
+          <li>Etsy fee calculator (6.5%)</li>
+          <li>Ad spend ROI tracker</li>
+          <li>Monthly + annual summary</li>
+          <li>Mint green pastel theme</li>
+          <li>Bar charts included</li>
+        </ul>
+        <div class="pcard-foot">
+          <div class="pcard-price">$14.99 <span>USD</span></div>
+          <a href="https://www.etsy.com" class="pcard-btn" target="_blank" rel="noopener" style="background:linear-gradient(135deg,var(--mint-d),#094E40)">Buy ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard p3 reveal d2">
+      <div class="pcard-vis"><div class="pcard-emoji" style="animation-delay:-.2s">📅</div><div class="pcard-badge" style="color:var(--peach-d)">🔥 New</div></div>
+      <div class="pcard-body">
+        <div class="pcard-num" style="color:var(--peach-d)">03 / SOCIAL CALENDAR</div>
+        <h3 class="pcard-title">Social Media<br>Content Calendar</h3>
+        <p class="pcard-desc">Plan Instagram, Pinterest &amp; TikTok posts for your Etsy shop week by week.</p>
+        <ul class="pcard-feats">
+          <li>52-week content planner</li>
+          <li>Platform-specific columns</li>
+          <li>Hashtag &amp; caption log</li>
+          <li>Warm peach theme</li>
+          <li>Engagement tracking</li>
+        </ul>
+        <div class="pcard-foot">
+          <div class="pcard-price">$7.99 <span>USD</span></div>
+          <a href="https://www.etsy.com" class="pcard-btn" target="_blank" rel="noopener" style="background:linear-gradient(135deg,var(--peach-d),#6E3600)">Buy ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard p4 reveal">
+      <div class="pcard-vis"><div class="pcard-emoji" style="animation-delay:-.9s">💍</div><div class="pcard-badge" style="color:var(--blush-d)">💎 Premium</div></div>
+      <div class="pcard-body">
+        <div class="pcard-num" style="color:var(--blush-d)">04 / WEDDING SUITE</div>
+        <h3 class="pcard-title">Wedding Planning<br>Suite</h3>
+        <p class="pcard-desc">The complete wedding planner — guest list, budget, vendors, seating, timeline.</p>
+        <ul class="pcard-feats">
+          <li>Guest list + RSVP tracker</li>
+          <li>Full budget breakdown</li>
+          <li>Vendor contract manager</li>
+          <li>Day-of timeline</li>
+          <li>Blush rose theme</li>
+        </ul>
+        <div class="pcard-foot">
+          <div class="pcard-price">$19.99 <span>USD</span></div>
+          <a href="https://www.etsy.com" class="pcard-btn" target="_blank" rel="noopener" style="background:linear-gradient(135deg,var(--blush-d),#581E1E)">Buy ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard p5 reveal d1">
+      <div class="pcard-vis"><div class="pcard-emoji" style="animation-delay:-.4s">🧾</div><div class="pcard-badge" style="color:var(--sky-d)">⚡ Instant</div></div>
+      <div class="pcard-body">
+        <div class="pcard-num" style="color:var(--sky-d)">05 / INVOICE TEMPLATE</div>
+        <h3 class="pcard-title">Business Invoice<br>Template</h3>
+        <p class="pcard-desc">Professional invoices in minutes. Auto-tax, client log, payment status.</p>
+        <ul class="pcard-feats">
+          <li>Auto tax &amp; total calc</li>
+          <li>Client database tab</li>
+          <li>Payment status tracker</li>
+          <li>Sky blue theme</li>
+          <li>Print-ready PDF</li>
+        </ul>
+        <div class="pcard-foot">
+          <div class="pcard-price">$12.99 <span>USD</span></div>
+          <a href="https://www.etsy.com" class="pcard-btn" target="_blank" rel="noopener" style="background:linear-gradient(135deg,var(--sky-d),#0E3452)">Buy ↗</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUDGET TABLE -->
+<section class="budget-sec sec" id="budget">
+  <div>
+    <div class="sec-label" style="color:var(--mint-d)">✦ Monthly P&amp;L</div>
+    <h2>Etsy Budget Overview</h2>
+    <p class="sec-sub">Live-calculated monthly profit &amp; loss for the full 5-product portfolio. All Etsy fees included.</p>
+  </div>
+  <div class="budget-card reveal">
+    <div class="budget-hd">
+      <h3>✦ ebrutech-studios — Aylık Bütçe 2025</h3>
+      <a href="#" class="dl-btn" id="dl-xlsx">↓ XLSX İndir</a>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th><th>Revenue</th><th>Listing</th>
+            <th>Txn 6.5%</th><th>Pay 3%</th><th>Ads</th>
+            <th>Design</th><th>Total Cost</th><th>Net Profit</th><th>Margin</th>
+          </tr>
+        </thead>
+        <tbody id="tbl-body"></tbody>
+        <tfoot>
+          <tr id="tbl-foot">
+            <td>Annual</td>
+            <td id="f0">—</td><td id="f1">—</td><td id="f2">—</td>
+            <td id="f3">—</td><td id="f4">—</td><td id="f5">—</td>
+            <td id="f6">—</td><td id="f7">—</td><td id="f8">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="budget-tiles" id="btiles"></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-sec" id="video">
+  <div class="video-layout">
+    <div class="vtxt">
+      <div class="sec-label">✦ Product Preview</div>
+      <h2>Watch it<br>in action</h2>
+      <p class="sec-sub">Full walkthrough of the Monthly Budget Planner — formulas, pastel design, automation.</p>
+      <ul class="vfeats">
+        <li><span class="step" style="background:rgba(232,213,245,.2);color:#E8D5F5">①</span> Open &amp; customize in 60 seconds</li>
+        <li><span class="step" style="background:rgba(213,245,232,.2);color:#D5F5E8">②</span> All formulas pre-built</li>
+        <li><span class="step" style="background:rgba(253,235,208,.2);color:#FDEBD0">③</span> Works on mobile &amp; desktop</li>
+        <li><span class="step" style="background:rgba(214,234,248,.2);color:#D6EAF8">④</span> Google Sheets &amp; Excel</li>
+      </ul>
+      <a href="https://www.etsy.com" class="btn btn-fill" target="_blank" rel="noopener">✦ Shop on Etsy</a>
+    </div>
+    <div class="vframe-wrap">
+      <div class="vframe" id="vframe">
+        <div class="vframe-bg"></div>
+        <div class="vplay-btn" id="play-btn">
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="play-tri"></div>
+        </div>
+        <div class="vframe-label">▸ ebrutech studios — Template Walkthrough</div>
+      </div>
+      <div class="vthumb-strip">
+        <div class="vthumb" style="background:linear-gradient(135deg,#E8D5F5,#C4A3E0)">📊</div>
+        <div class="vthumb" style="background:linear-gradient(135deg,#D5F5E8,#A3E0C4)">💰</div>
+        <div class="vthumb" style="background:linear-gradient(135deg,#FDEBD0,#E0C4A3)">📅</div>
+        <div class="vthumb" style="background:linear-gradient(135deg,#FADADD,#E0A3AD)">💍</div>
+        <div class="vthumb" style="background:linear-gradient(135deg,#D6EAF8,#A3C4E0)">🧾</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec">
+  <div class="center">
+    <div class="sec-label" style="color:var(--lav-d)">✦ Reviews</div>
+    <h2>What buyers say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The budget planner is absolutely gorgeous. The lavender theme makes tracking finances actually enjoyable. 100% worth it!"</p>
+      <div class="testi-author">Sarah M.</div>
+      <div class="testi-handle">Etsy Seller · Verified Buyer</div>
+    </div>
+    <div class="testi-card reveal d1">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Used the wedding suite for my whole planning process. Everything in one place, beautiful pastel design. My MOH was jealous!"</p>
+      <div class="testi-author">Emma K.</div>
+      <div class="testi-handle">Bride · Verified Buyer</div>
+    </div>
+    <div class="testi-card reveal d2">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The Finance Tracker showed me I was losing money on ads. Fixed it within a week. This spreadsheet literally paid for itself 100x."</p>
+      <div class="testi-author">Jessica T.</div>
+      <div class="testi-handle">Etsy Seller · Verified Buyer</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-logo">ebrutech<b>studios</b></div>
+      <p class="foot-p">Premium digital spreadsheet templates for creative businesses worldwide.</p>
+    </div>
+    <div class="foot-links">
+      <div class="foot-col">
+        <h5>Templates</h5>
+        <ul>
+          <li><a href="#products">Budget Planner</a></li>
+          <li><a href="#products">Finance Tracker</a></li>
+          <li><a href="#products">Social Calendar</a></li>
+          <li><a href="#products">Wedding Suite</a></li>
+          <li><a href="#products">Invoice Template</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Links</h5>
+        <ul>
+          <li><a href="https://www.etsy.com" target="_blank">Etsy Shop ↗</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#budget">Budget Table</a></li>
+          <li><a href="#video">Preview</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <p>© 2025 ebrutech studios · All rights reserved</p>
+    <div class="etsy-live"><div class="etsy-dot"></div> Live on Etsy</div>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div id="v-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.95);align-items:center;justify-content:center">
+  <button onclick="document.getElementById('v-modal').style.display='none'" style="position:absolute;top:20px;right:24px;background:none;border:none;color:rgba(255,255,255,.6);font-size:2rem;cursor:pointer">✕</button>
+  <div style="max-width:720px;width:90%;background:#111;border-radius:16px;overflow:hidden;padding:40px;text-align:center;border:1px solid rgba(255,255,255,.1)">
+    <div style="font-size:3rem;margin-bottom:20px">🎬</div>
+    <h3 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.5rem;margin-bottom:12px">Video Yakında!</h3>
+    <p style="color:rgba(255,255,255,.5);font-size:.9rem;line-height:1.7">Ürün tanıtım videosu hazırlandıktan sonra bu alana eklenecek.<br>Şimdilik Etsy mağazasını ziyaret edebilirsiniz.</p>
+    <a href="https://www.etsy.com" target="_blank" style="display:inline-block;margin-top:24px;background:linear-gradient(135deg,#F47843,#E6611A);color:#fff;padding:12px 28px;border-radius:50px;font-weight:700;text-decoration:none;font-size:.9rem">🛍 Etsy'yi Ziyaret Et</a>
+  </div>
+</div>
+
+<script>
+/* ─── BUDGET TABLE ──────────────────────────────── */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SEA=[.85,.80,.90,1.00,1.05,1.10,.95,1.00,1.10,1.20,1.30,1.40];
+const PRODS=[{p:9.99,s:45,a:30,d:15},{p:14.99,s:35,a:40,d:20},{p:7.99,s:55,a:25,d:10},{p:19.99,s:25,a:50,d:25},{p:12.99,s:40,a:35,d:18}];
+const ROW_BG=['#FDF3FF','#F0FFF8','#FFF3EC','#FFF0F5','#EEF6FF','#FDF3FF','#F0FFF8','#FFF3EC','#FFF0F5','#EEF6FF','#FDF3FF','#F0FFF8'];
+const $=id=>document.getElementById(id);
+function usd(n){return'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function pct(n){return n.toFixed(1)+'%'}
+
+let tots=new Array(9).fill(0);
+MONTHS.forEach((m,i)=>{
+  let rev=0,ads=0,des=0;
+  PRODS.forEach(pr=>{rev+=pr.p*Math.round(pr.s*SEA[i]);ads+=pr.a;des+=pr.d});
+  const lst=.20*5, txn=rev*.065, pay=rev*.03, exp=lst+txn+pay+ads+des, net=rev-exp;
+  [rev,lst,txn,pay,ads,des,exp,net].forEach((v,j)=>tots[j]+=v);
+  const tr=document.createElement('tr');
+  tr.style.background=ROW_BG[i];
+  tr.innerHTML=`<td>${m}</td><td>${usd(rev)}</td><td>${usd(lst)}</td><td>${usd(txn)}</td><td>${usd(pay)}</td><td>${usd(ads)}</td><td>${usd(des)}</td><td>${usd(exp)}</td><td class="${net>0?'profit':'loss'}">${usd(net)}</td><td style="color:var(--sky-d);font-weight:600">${pct(net/rev*100)}</td>`;
+  $('tbl-body').appendChild(tr);
+});
+tots.forEach((v,i)=>$('f'+i)&&($('f'+i).textContent=usd(v)));
+$('f8').textContent=pct(tots[7]/tots[0]*100);
+
+/* summary tiles */
+const tiles=[
+  {val:usd(tots[0]),lbl:'Annual Revenue',color:var_('--lav-d')},
+  {val:usd(tots[6]),lbl:'Annual Costs',color:'var(--blush-d)'},
+  {val:usd(tots[7]),lbl:'Annual Profit',color:'var(--mint-d)'},
+  {val:pct(tots[7]/tots[0]*100),lbl:'Avg Margin',color:'var(--sky-d)'},
+];
+function var_(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#7B2FBE'}
+$('btiles').innerHTML=tiles.map(t=>`<div class="btile"><div class="btile-val" style="color:${t.color}">${t.val}</div><div class="btile-lbl">${t.lbl}</div></div>`).join('');
+
+/* ─── VIDEO MODAL ──────────────────────────────── */
+$('play-btn').addEventListener('click',()=>{
+  $('v-modal').style.display='flex';
+});
+
+/* ─── SCROLL REVEAL ────────────────────────────── */
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ─── XLSX DOWNLOAD (CSV fallback) ─────────────── */
+$('dl-xlsx').addEventListener('click',e=>{
+  e.preventDefault();
+  const rows=[['Month','Revenue','Listing Fees','Txn (6.5%)','Payment (3%)','Ad Spend','Design','Total Costs','Net Profit','Margin %']];
+  MONTHS.forEach((m,i)=>{
+    let rev=0,ads=0,des=0;
+    PRODS.forEach(pr=>{rev+=pr.p*Math.round(pr.s*SEA[i]);ads+=pr.a;des+=pr.d});
+    const lst=1,txn=rev*.065,pay=rev*.03,exp=lst+txn+pay+ads+des,net=rev-exp;
+    rows.push([m,rev.toFixed(2),lst.toFixed(2),txn.toFixed(2),pay.toFixed(2),ads.toFixed(2),des.toFixed(2),exp.toFixed(2),net.toFixed(2),(net/rev*100).toFixed(1)+'%']);
+  });
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='ebrutech-studios-budget-2025.csv';
+  a.click();
+});
+</script>
+</body>
+</html>
